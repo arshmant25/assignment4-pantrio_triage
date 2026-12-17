@@ -1,0 +1,6 @@
+# Deterministic decision rule settings (SPEC section 9).
+min_votes: 2
+min_retrieval_score: 0.0        # chosen on dev by python -m triage.evaluate --split dev --apply-threshold
+require_audit_supported: true
+llm_call_budget: 24             # per ticket, analysis agents (spec default 12 was too small: see docs/DECISIONS.md)
+use_reranker: true

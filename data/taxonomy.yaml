@@ -1,0 +1,123 @@
+# Pantrio (fictional) support taxonomy. Hand-authored. Classifier prompts are built
+# from `description` and `symptoms` only; root causes and error-code meanings are
+# only visible to the RCA agent through the runbooks.
+company: Pantrio
+classes:
+  payment_billing:
+    description: Problems with charges, card payments or the checkout payment step.
+    symptoms: [charged twice, card declined, payment failed, charged but no order]
+    root_causes:
+      RC01:
+        title: Duplicate charge from payment-gateway retry after a timeout
+        runbook: RB01
+        error_codes: [PAY-504]
+        evidence: Two captures with the same amount within minutes; error code PAY-504 in payment events
+      RC02:
+        title: Card declined by failed 3-D Secure check
+        runbook: RB02
+        error_codes: [PAY-3DS-FAIL]
+        evidence: Order not placed; error PAY-3DS-FAIL; no capture
+  account_access:
+    description: Problems logging in to the Pantrio account on web or app.
+    symptoms: [cannot log in, verification code not arriving, account locked]
+    root_causes:
+      RC03:
+        title: 2FA SMS not delivered (SMS provider outage for a country)
+        runbook: RB03
+        error_codes: [AUTH-SMS-UNDELIVERED]
+        evidence: Login stuck at code step; account not locked; AUTH-SMS-UNDELIVERED
+      RC04:
+        title: Account locked after repeated failed logins
+        runbook: RB04
+        error_codes: [AUTH-LOCKED]
+        evidence: AUTH-LOCKED; lock event in account events
+  order_delivery:
+    description: Problems with the delivery of an order - timing, status or courier.
+    symptoms: [order not arriving, stuck in preparing, wrong delivery time]
+    root_causes:
+      RC05:
+        title: Courier assignment failed; order stuck in "preparing"
+        runbook: RB05
+        error_codes: [DLV-ASSIGN-FAIL]
+        evidence: Status PREPARING long after slot start; DLV-ASSIGN-FAIL
+      RC06:
+        title: Delivery slot shifted by one hour (daylight-saving bug in app 5.1.x)
+        runbook: RB06
+        error_codes: []
+        evidence: Slot time differs from booked time by exactly 1 h; app 5.1.x
+  order_contents:
+    description: Problems with what was inside a delivered order.
+    symptoms: [wrong items, missing items, unexpected replacements]
+    root_causes:
+      RC07:
+        title: Substitutions applied because "allow substitutes" was on
+        runbook: RB07
+        error_codes: []
+        evidence: Substitution events; setting enabled
+      RC08:
+        title: Items missing due to picking-scanner sync error
+        runbook: RB08
+        error_codes: [PICK-SYNC-ERR]
+        evidence: Items marked picked but not in bag manifest; PICK-SYNC-ERR
+  refunds:
+    description: Questions or problems about refunds for orders.
+    symptoms: [refund not received, refund missing, refund refused]
+    root_causes:
+      RC09:
+        title: Refund issued, still within bank settlement window (5-10 business days)
+        runbook: RB09
+        error_codes: []
+        evidence: Refund event exists and is younger than 10 business days
+      RC10:
+        title: Refund blocked because order was part-paid with a voucher
+        runbook: RB10
+        error_codes: [RFD-VOUCHER-SPLIT]
+        evidence: Voucher payment on order; RFD-VOUCHER-SPLIT
+  promotions:
+    description: Problems applying promo codes or discounts.
+    symptoms: [promo code not working, discount not applied]
+    root_causes:
+      RC11:
+        title: Promo code expired or restricted to another region
+        runbook: RB11
+        error_codes: []
+        evidence: Code expiry or region mismatch in promo record
+      RC12:
+        title: Promo does not stack with the Pantrio Plus discount (by design)
+        runbook: RB12
+        error_codes: [PRM-NO-STACK]
+        evidence: Customer is Plus member; stacking rule message PRM-NO-STACK
+  app_technical:
+    description: Technical faults in the Pantrio mobile app or website.
+    symptoms: [app crashes, app will not open, cart different on phone and web]
+    root_causes:
+      RC13:
+        title: "App crashes on launch: app 5.2.0 on Android 15"
+        runbook: RB13
+        error_codes: []
+        evidence: Platform Android 15, version 5.2.0, crash on start
+      RC14:
+        title: Cart not syncing between web and app (stale cache)
+        runbook: RB14
+        error_codes: [CART-SYNC-STALE]
+        evidence: Different cart contents per device; CART-SYNC-STALE
+  notifications_email:
+    description: Customer is not receiving Pantrio emails, receipts or push notifications.
+    symptoms: [no receipt email, no order emails, push notifications stopped]
+    root_causes:
+      RC15:
+        title: Receipts/order emails bounced or blocked by recipient mail provider
+        runbook: RB15
+        error_codes: [BOUNCE, BLOCKED]
+        evidence: Email events show BOUNCE/BLOCKED
+      RC16:
+        title: Push notifications stopped after OS update reset permissions
+        runbook: RB16
+        error_codes: []
+        evidence: Recent OS update; push permission denied in device record
+extra_labels:
+  not_an_issue: Not a support problem - thanks, feature requests, general how-to questions, marketing/spam, empty or nonsense messages.
+  unknown: Cannot tell from the text, or the ticket is about something outside the listed classes.
+# Held out: never shown to classifiers.
+held_out_classes: [loyalty_points]
+all_error_codes: [PAY-504, PAY-3DS-FAIL, AUTH-SMS-UNDELIVERED, AUTH-LOCKED, DLV-ASSIGN-FAIL, PICK-SYNC-ERR, RFD-VOUCHER-SPLIT, PRM-NO-STACK, CART-SYNC-STALE, BOUNCE, BLOCKED]

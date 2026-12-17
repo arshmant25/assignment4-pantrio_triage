@@ -1,0 +1,31 @@
+# Every model id used by the system lives here (Lehmus AI, University of Oulu).
+api_base: https://api.lehmus-ai.oulu.fi/v1
+# route: litellm_chat | litellm_responses | responses_adapter  (chosen in Phase 0, see docs/DECISIONS.md)
+route: litellm_chat
+timeout_s: 60
+retries: 3
+generator: Muse-Glimmer-30B-NVFP4        # ticket text only (data generation)
+embedding: sxnzyzvwqxurdogkfxoe
+reranker: pvjblnljiwsqweinzshz
+safeguard: gpt-oss-safeguard-20b
+# max_tokens includes the reasoning tokens of reasoning models (Qwen3.6/3.8): see docs/DECISIONS.md D16
+agents:
+# GPT OSS 120B (azsydsttjnlbfjbgqnwd) was the spec default for intake, classifier C, RCA, auditor and
+# case writer, but Lehmus answered "not found or not ready" in Phase 0 (see docs/DECISIONS.md).
+# Spec fallback 1.3: Qwen3.6-35B-A3B (passed the ADK tool-calling test). Swap the id back to re-enable it.
+  intake:        {model: ctraxdkjuwfrlivzrhgt, max_tokens: 6000}
+  classifier_a:  {model: jwwqblcgkizlhxjjbkcp, max_tokens: 4000}   # Gemma4 31B
+  classifier_b:  {model: Qwen3.8-27B,          max_tokens: 4000}   # Qwen3.8 27B
+  classifier_c:  {model: ctraxdkjuwfrlivzrhgt, max_tokens: 6000}   # Qwen3.6-35B-A3B (fallback for GPT OSS 120B)
+  rca:           {model: ctraxdkjuwfrlivzrhgt, max_tokens: 10000}
+  auditor:       {model: ctraxdkjuwfrlivzrhgt, max_tokens: 10000}
+  case_writer:   {model: ctraxdkjuwfrlivzrhgt, max_tokens: 8000}
+# display names for reports
+names:
+  azsydsttjnlbfjbgqnwd: GPT OSS 120B
+  jwwqblcgkizlhxjjbkcp: Gemma4 31B
+  Qwen3.8-27B: Qwen3.8 27B
+  ctraxdkjuwfrlivzrhgt: Qwen3.6-35B-A3B
+  wnofibsjlomanbprgbdp: Gemma4 26B MoE
+  Muse-Glimmer-30B-NVFP4: Muse Glimmer 30B NVFP4
+  gpt-oss-safeguard-20b: GPT OSS Safeguard 20B

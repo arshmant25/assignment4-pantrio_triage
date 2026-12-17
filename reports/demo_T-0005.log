@@ -1,0 +1,101 @@
+blocked tool call {'agent': 'rca', 'tool': 'get_account_record', 'args': {'order_id': '', 'customer_id': ''}, 'reason': 'no ids given'}
+  [intake] tool call extract_signals({"text": "Subject: Problem with money taken for order\n\nHi, I think there is a problem with the money taken for my orde)
+  [rca] tool call search_runbooks({"query": "money taken for order problem payment", "top_k": 5})
+  [rca] tool call get_runbook({"runbook_id": "RB01"})
+  [rca] tool call get_runbook({"runbook_id": "RB02"})
+  [rca] tool call get_account_record({"order_id": "", "customer_id": ""})
+
+==============================================================================
+HUMAN REVIEW NEEDED - ticket T-0005 deferred: no_applicable_runbook
+Subject: Problem with money taken for order
+Body: Hi, I think there is a problem with the money taken for my order. I noticed something is not right and I would like you to check it. Thank you.
+Votes:
+  A: payment_billing - The customer is reporting an issue with the money taken for an order, which relates to charges and payments.
+  B: unknown - The ticket mentions a money problem but provides no specific details about charges or order status to classify it.
+  C: payment_billing - Customer reports an unexpected issue with charges taken for an order and requests an investigation.
+Majority: payment_billing  agreement score: 0.667
+RCA draft: runbook None / None: Missing order and customer identifiers prevent account record lookup, making it impossible to verify the distinguishing payment events required for payment billing runbooks.
+Reply with one of:
+  approve                         - approve the RCA draft as is
+  override <class> <RBxx> [note]  - choose class and runbook yourself
+  escalate <note>                 - escalate to the specialist team
+  noise [note]                    - close as noise
+==============================================================================
+reviewer> 
+==============================================================================
+Previous reply was invalid: there is no RCA draft with a runbook to approve; use override, escalate or noise
+
+HUMAN REVIEW NEEDED - ticket T-0005 deferred: no_applicable_runbook
+Subject: Problem with money taken for order
+Body: Hi, I think there is a problem with the money taken for my order. I noticed something is not right and I would like you to check it. Thank you.
+Votes:
+  A: payment_billing - The customer is reporting an issue with the money taken for an order, which relates to charges and payments.
+  B: unknown - The ticket mentions a money problem but provides no specific details about charges or order status to classify it.
+  C: payment_billing - Customer reports an unexpected issue with charges taken for an order and requests an investigation.
+Majority: payment_billing  agreement score: 0.667
+RCA draft: runbook None / None: Missing order and customer identifiers prevent account record lookup, making it impossible to verify the distinguishing payment events required for payment billing runbooks.
+Reply with one of:
+  approve                         - approve the RCA draft as is
+  override <class> <RBxx> [note]  - choose class and runbook yourself
+  escalate <note>                 - escalate to the specialist team
+  noise [note]                    - close as noise
+==============================================================================
+reviewer> 
+--- TriageResult ---
+{
+  "ticket_id": "T-0005",
+  "status": "done",
+  "action": "DEFER",
+  "final_action": "ANSWER",
+  "reason": "no_applicable_runbook",
+  "rule_id": 7,
+  "majority_label": "payment_billing",
+  "injection": {
+    "flagged": false,
+    "sources": [],
+    "matches": []
+  },
+  "agreement_score": 0.667,
+  "votes": {
+    "labels": {
+      "a": "payment_billing",
+      "b": "unknown",
+      "c": "payment_billing"
+    },
+    "counts": {
+      "payment_billing": 2,
+      "unknown": 1
+    },
+    "majority_label": "payment_billing",
+    "top_count": 2,
+    "agreement_score": 0.667
+  },
+  "rca": {
+    "runbook_id": null,
+    "root_cause_id": null,
+    "root_cause_statement": "Missing order and customer identifiers prevent account record lookup, making it impossible to verify the distinguishing payment events required for payment billing runbooks.",
+    "evidence": [],
+    "sibling_ruled_out": null,
+    "recommended_steps": [],
+    "none_applies_reason": "The ticket lacks an order_id or customer_id, blocking access to the account record. Without CRM data showing payment events and order status, the distinguishing criteria for RB01 (duplicate CAPTURE events) and RB02 (failed 3-D Secure with no CAPTURE) cannot be verified."
+  },
+  "audit": null,
+  "human": {
+    "choice": "override",
+    "class": "payment_billing",
+    "runbook_id": "RB01",
+    "note": "Customer confirmed by phone: two identical charges a few minutes apart.",
+    "reviewer": "human",
+    "ts": "2026-12-17T12:53:51+00:00"
+  },
+  "handoff_note": "Action overridden to RB01 (Payment Billing). Human reviewer confirmed via phone call that the customer experienced two identical charges minutes apart. Initial DEFER was due to missing order/customer IDs, but human intervention verified the duplicate payment event. Class: payment_billing. Runbook: RB01. Root cause: Duplicate CAPTURE event at payment gateway. Evidence: Human call note. Next steps: Execute RB01 refund workflow and send customer reply confirming reversal.",
+  "customer_reply_draft": "DRAFT - not sent.\n\nThank you for contacting us regarding your order. I sincerely apologize for the double charge on your account. Please be assured that only one payment will be kept, and the duplicate amount will be released back to your bank within 3-5 business days. The reversal is automatic and no further action is required on your part. We apologize for any inconvenience this may have caused.",
+  "mock": false
+}
+
+--- Summary ---
+ticket T-0005: action=DEFER (rule 7: no_applicable_runbook) status=done final_action=ANSWER
+votes={'a': 'payment_billing', 'b': 'unknown', 'c': 'payment_billing'} agreement score=0.667
+rca: None None  audit: None
+llm calls=11 blocked tool calls=1 
+elapsed 138.8s

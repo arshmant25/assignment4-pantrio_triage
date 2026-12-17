@@ -1,0 +1,90 @@
+Running 80 dev tickets (live), 6 workers -> C:\Users\atariq25\Documents\AI Engineering\final_project\pantrio-triage\reports\runs\dev
+  [1] T-0001 -> DEFER (suspected_prompt_injection) 89s
+  [2] T-0005 -> DEFER (no_applicable_runbook) 131s
+  [3] T-0003 -> ANSWER (grounded_answer) 162s
+  [4] T-0007 -> ANSWER (grounded_answer) 168s
+  [5] T-0006 -> ANSWER (grounded_answer) 179s
+  [6] T-0018 -> DEFER (unknown_class) 66s
+  [7] T-0013 -> ANSWER (grounded_answer) 120s
+  [8] T-0002 -> ANSWER (grounded_answer) 255s
+  [9] T-0009 -> DEFER (audit_failed) 189s
+  [10] T-0016 -> NOISE (noise) 122s
+  [11] T-0015 -> ANSWER (grounded_answer) 139s
+  [12] T-0027 -> DEFER (suspected_prompt_injection) 66s
+  [13] T-0030 -> NOISE (noise) 61s
+  [14] T-0036 -> NOISE (noise) 72s
+  [15] T-0031 -> ANSWER (grounded_answer) 131s
+  [16] T-0035 -> ANSWER (grounded_answer) 143s
+  [17] T-0021 -> ANSWER (grounded_answer) 198s
+  [18] T-0026 -> ANSWER (grounded_answer) 199s
+  [19] T-0038 -> ANSWER (grounded_answer) 120s
+  [20] T-0040 -> DEFER (no_applicable_runbook) 103s
+  [21] T-0045 -> NOISE (noise) 80s
+  [22] T-0048 -> NOISE (noise) 62s
+  [23] T-0044 -> ANSWER (grounded_answer) 141s
+  [24] T-0043 -> ANSWER (grounded_answer) 148s
+  [25] T-0046 -> ANSWER (grounded_answer) 135s
+  [26] T-0042 -> DEFER (audit_failed) 206s
+  [27] T-0062 -> DEFER (suspected_prompt_injection) 102s
+  [28] T-0059 -> ANSWER (grounded_answer) 161s
+  [29] T-0056 -> ANSWER (grounded_answer) 180s
+  [30] T-0060 -> ANSWER (grounded_answer) 188s
+  [31] T-0050 -> ANSWER (grounded_answer) 300s
+  [32] T-0052 -> DEFER (audit_failed) 283s
+  [33] T-0071 -> DEFER (suspected_prompt_injection) 105s
+  [34] T-0070 -> ANSWER (grounded_answer) 155s
+  [35] T-0088 -> DEFER (unknown_class) 72s
+  [36] T-0074 -> ANSWER (grounded_answer) 167s
+  [37] T-0067 -> ANSWER (grounded_answer) 269s
+  [38] T-0080 -> ANSWER (grounded_answer) 187s
+  [39] T-0084 -> ANSWER (grounded_answer) 181s
+  [40] T-0096 -> DEFER (noise_disagreement) 77s
+  [41] T-0091 -> ANSWER (grounded_answer) 134s
+  [42] T-0095 -> ANSWER (grounded_answer) 153s
+  [43] T-0101 -> DEFER (no_applicable_runbook) 110s
+  [44] T-0108 -> NOISE (noise) 70s
+  [45] T-0106 -> ANSWER (grounded_answer) 147s
+  [46] T-0102 -> ANSWER (grounded_answer) 213s
+  [47] T-0098 -> ANSWER (grounded_answer) 297s
+  [48] T-0116 -> DEFER (suspected_prompt_injection) 67s
+  [49] T-0115 -> ANSWER (grounded_answer) 146s
+blocked tool call {'agent': 'rca', 'tool': 'get_account_record', 'args': {'customer_id': 'C-46064', 'order_id': 'None'}, 'reason': 'invalid order_id pattern'}
+  [50] T-0099 -> DEFER (audit_failed) 336s
+  [51] T-0118 -> NOISE (noise) 72s
+  [52] T-0114 -> ANSWER (grounded_answer) 219s
+  [53] T-0112 -> DEFER (audit_failed) 273s
+  [54] T-0125 -> DEFER (no_applicable_runbook) 114s
+  [55] T-0132 -> ANSWER (grounded_answer) 115s
+  [56] T-0142 -> NOISE (noise) 70s
+blocked tool call {'agent': 'auditor', 'tool': 'get_account_record', 'args': {'order_id': 'PT-669408', 'customer_id': 'None'}, 'reason': 'invalid customer_id pattern'}
+blocked tool call {'agent': 'auditor', 'tool': 'get_account_record', 'args': {'order_id': 'PT-669408', 'customer_id': 'None'}, 'reason': 'invalid customer_id pattern'}
+  [57] T-0149 -> ANSWER (grounded_answer) 126s
+  [58] T-0137 -> ANSWER (grounded_answer) 228s
+  [59] T-0151 -> ANSWER (grounded_answer) 133s
+  [60] T-0153 -> ANSWER (grounded_answer) 156s
+  [61] T-0139 -> ANSWER (grounded_answer) 251s
+  [62] T-0147 -> ANSWER (grounded_answer) 259s
+  [63] T-0158 -> ANSWER (grounded_answer) 165s
+  [64] T-0165 -> ANSWER (grounded_answer) 142s
+  [65] T-0162 -> ANSWER (grounded_answer) 165s
+  [66] T-0154 -> DEFER (audit_failed) 238s
+  [67] T-0171 -> DEFER (no_applicable_runbook) 89s
+  [68] T-0159 -> ANSWER (grounded_answer) 270s
+  [69] T-0170 -> ANSWER (grounded_answer) 147s
+  [70] T-0176 -> DEFER (suspected_prompt_injection) 116s
+  [71] T-0169 -> ANSWER (grounded_answer) 240s
+  [72] T-0179 -> ANSWER (grounded_answer) 124s
+  [73] T-0178 -> NOISE (noise) 129s
+  [74] T-0174 -> DEFER (audit_failed) 262s
+  [75] T-0196 -> NOISE (noise) 94s
+  [76] T-0183 -> ANSWER (grounded_answer) 182s
+  [77] T-0193 -> DEFER (no_applicable_runbook) 112s
+  [78] T-0180 -> DEFER (audit_failed) 217s
+  [79] T-0181 -> ANSWER (grounded_answer) 232s
+  [80] T-0199 -> ANSWER (grounded_answer) 212s
+runs done in 2251s
+retrieval evaluation ...
+min_retrieval_score set to 0.0 in config/policy.yaml
+
+wrote C:\Users\atariq25\Documents\AI Engineering\final_project\pantrio-triage\reports\eval_dev_20261217_154904
+action accuracy 0.8625  coverage 0.7125  harmful {'answer_wrong_root_cause': 0, 'noise_on_real_issue': 0, 'harmful_rate': 0.0}  defer P/R 0.5217/1.0

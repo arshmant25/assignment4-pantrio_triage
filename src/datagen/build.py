@@ -16,7 +16,7 @@ import numpy as np
 
 from triage import config, lehmus
 
-from . import review_sample, skeleton, split
+from . import skeleton, split
 from .validate import check_injection, check_leakage, check_clues, check_length, max_similarity, validate
 from .write_text import write_one
 
@@ -159,8 +159,6 @@ def main() -> None:
     print(f"[4] split: {counts}")
     split.write_data_card(skeletons, gen, fails)
     print("[5] data/DATA_CARD.md written")
-    review_sample.main()
-    print("[6] data/REVIEW.md written")
 
 
 if __name__ == "__main__":

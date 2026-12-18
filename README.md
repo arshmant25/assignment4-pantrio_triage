@@ -138,7 +138,7 @@ draft; the API key is read from `.env`.
 (dev 80 / test 120, 9 variants including ambiguous, held-out class and prompt injection), labels, mock
 account records and the retrieval index. Ground truth comes from a seeded skeleton sampler, never from
 the LLM; the generator model (Muse Glimmer 30B) is from a different family than every classifier. See
-[data/DATA_CARD.md](data/DATA_CARD.md) and [data/REVIEW.md](data/REVIEW.md) (manual review sample).
+[data/DATA_CARD.md](data/DATA_CARD.md).
 
 ## Evaluation
 `python -m triage.evaluate --split test` writes `reports/eval_test_<timestamp>/` with `metrics.json`,
@@ -170,8 +170,8 @@ deferred. More in [docs/report_notes.md](docs/report_notes.md) (section 7) and t
 ## Repository layout
 ```
 config/      models.yaml (all model ids), policy.yaml (decision rule)
-data/        taxonomy, runbooks, crm/records.json, tickets/*.jsonl, index/, DATA_CARD.md, REVIEW.md
-src/datagen/ skeleton sampler, surface writer, validators, split, build, review sample
+data/        taxonomy, runbooks, crm/records.json, tickets/*.jsonl, index/, DATA_CARD.md
+src/datagen/ skeleton sampler, surface writer, validators, split, build
 src/triage/  schemas, config, llm (LiteLLM / Responses adapter), tools, runbooks, build_index,
              agents/, prompts/, nodes, decide, human, callbacks, workflow, agent (adk web), run,
              evaluate, mock
